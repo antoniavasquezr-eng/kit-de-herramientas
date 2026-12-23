@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El kit de herramientas de mi escuela</title>
+<meta name="claude:search" content="Actividad interactiva de activación para docentes rurales multigrado: indican cómo es la conexión de su escuela, revisan 14 herramientas tecnológicas en cuatro cajones (celular, sala, plataformas sin conexión y con conexión), las ordenan en «la tengo y la uso», «la tengo pero no la uso» y «no la tengo», y eligen una que podría cambiar algo en su aula mañana. Termina con una tarjeta descargable. Parecido a un inventario o autodiagnóstico de recursos digitales.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ece6f3;--ink:#2e2e2e;--lila:#b9a6d6;--morado:#5f4596;--amar:#f5c542;--crema:#fdf6d8;--gris:#7b8070;--oliva:#9aa08c;--suave:#5b5566;--rojo:#9b3a3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within,summary:focus-visible{outline:3px solid var(--morado);outline-offset:2px}
+.btn{background:var(--morado);color:#fff;border:0;border-radius:14px;padding:12px 24px;font-weight:700;min-height:48px}
+.btn:hover{background:#4a3478}
+.btn2{background:#fff;color:var(--ink);border:2px solid var(--lila);border-radius:14px;padding:10px 20px;font-weight:700;min-height:48px}
+.btn2:hover{border-color:var(--morado)}
+.paso{display:none;max-width:1120px;margin:0 auto;padding:28px 20px 40px}.paso.on{display:block}
+.paso>h2{font-size:clamp(26px,4vw,38px);margin-bottom:8px}
+.paso>p.intro{max-width:68ch;margin:0 0 22px;color:#4d4757}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px}
+.aviso-falta{color:var(--rojo);font-weight:600;font-size:14px;margin:10px 0 0;min-height:1.4em}
+.stepper{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.stepper span{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:#fff;color:var(--suave)}
+.stepper span.on{background:var(--morado);color:#fff}
+.stepper span.ok{background:var(--lila);color:#2e2e2e}
+.sello-c{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.sello-c.sin{background:#dfe6d3;color:#3d4a2c}
+.sello-c.ratos{background:#fbe9a6;color:#5c4705}
+.sello-c.siempre{background:#e6dcf3;color:#47336f}
+.sello-c.prop{background:#eee;color:#555}
+.sello-c i{width:9px;height:9px;border-radius:50%;background:currentColor;display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ENTRADA -->
+<style>
+#p0{min-height:100vh;display:none;align-items:center;max-width:none;padding:0}
+#p0.on{display:flex}
+.ent{width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:100vh}
+.ent .txt{padding:48px clamp(20px,5vw,64px);display:flex;flex-direction:column;justify-content:center;background:var(--crema)}
+.sello{align-self:flex-start;background:var(--amar);font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.ent h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin-bottom:18px}
+.ent p{max-width:48ch;margin:0 0 14px}
+.ent .pasos{list-style:none;padding:0;margin:8px 0 26px;display:grid;gap:8px}
+.ent .pasos li{display:flex;gap:10px;align-items:center;font-weight:600}
+.ent .pasos b{width:28px;height:28px;border-radius:50%;background:var(--morado);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.ent .btn{align-self:flex-start}
+.ilus{display:flex;align-items:center;justify-content:center;padding:40px 24px;background:var(--lila)}
+.caja{width:min(360px,100%)}
+.caja .asa{width:38%;height:34px;margin:0 auto;border:10px solid #2e2e2e;border-bottom:0;border-radius:18px 18px 0 0}
+.caja .tapa{height:26px;background:#2e2e2e;border-radius:12px 12px 4px 4px}
+.caja .cajon{background:var(--crema);border:4px solid #2e2e2e;border-top:0;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:15px}
+.caja .cajon:nth-child(odd){background:#fff8e1}
+.caja .cajon:last-child{border-radius:0 0 14px 14px}
+.caja .tirador{width:44px;height:10px;border-radius:6px;background:var(--amar);border:2px solid #2e2e2e;flex:none}
+@media(max-width:760px){.ent{grid-template-columns:1fr}.ilus{order:-1;padding:28px 20px}}
+</style>
+<section id="p0" class="paso on">
+  <div class="ent">
+    <div class="txt">
+      <span class="sello">Unidad 7 · 7.1 · Activación</span>
+      <h1>El kit de herramientas de mi escuela</h1>
+      <p>Antes de hablar de brecha digital, abramos el kit. Algunas herramientas ya están en tu bolsillo o en tu sala; otras no llegan a tu escuela.</p>
+      <p>No hay respuestas correctas. Lo que importa es tu escuela tal como es hoy.</p>
+      <ol class="pasos">
+        <li><b>1</b>Cuéntanos cómo es tu conexión.</li>
+        <li><b>2</b>Revisa cada herramienta y ordénala.</li>
+        <li><b>3</b>Elige una para mañana.</li>
+        <li><b>4</b>Guarda tu tarjeta.</li>
+      </ol>
+      <button class="btn" id="empezar">Abrir el kit</button>
+    </div>
+    <div class="ilus" aria-hidden="true">
+      <div class="caja">
+        <div class="asa"></div><div class="tapa"></div>
+        <div class="cajon">En el bolsillo<span class="tirador"></span></div>
+        <div class="cajon">En la sala<span class="tirador"></span></div>
+        <div class="cajon">Plataformas sin conexión<span class="tirador"></span></div>
+        <div class="cajon">Plataformas con conexión<span class="tirador"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PASO 1: CONEXIÓN -->
+<style>
+.conex{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;max-width:900px}
+.conex label{display:flex;flex-direction:column;gap:6px;background:#fff;border:3px solid #fff;border-radius:18px;padding:20px;cursor:pointer;min-height:150px;box-shadow:0 8px 18px rgba(60,40,90,.1)}
+.conex label:has(input:checked){border-color:var(--morado);background:var(--crema)}
+.conex input{position:absolute;opacity:0;pointer-events:none}
+.conex .barras{display:flex;align-items:flex-end;gap:4px;height:30px;margin-bottom:6px}
+.conex .barras span{width:9px;border-radius:3px;background:#d8d2e2}
+.conex .barras span.l{background:var(--morado)}
+.conex b{font-size:19px}
+.conex small{font-size:14px;color:var(--suave)}
+</style>
+<section id="p1" class="paso">
+  <div class="stepper" data-n="1"></div>
+  <h2>¿Cómo es la conexión en tu escuela?</h2>
+  <p class="intro">Piensa en un día normal de clases, dentro de la escuela. Con tu respuesta, cada herramienta del kit te va a avisar si se complica en tus condiciones.</p>
+  <div class="conex" id="conex" role="radiogroup" aria-label="Conexión de la escuela"></div>
+  <p class="aviso-falta" id="falta1"></p>
+  <div class="nav"><button class="btn2" data-ir="0">← Volver</button><button class="btn" id="sig1">Siguiente</button></div>
+</section>
+
+<!-- PASO 2: EXPLORA Y ORDENA -->
+<style>
+.juego{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:22px;align-items:start}
+.cajones{display:grid;gap:14px}
+details.cj{background:var(--crema);border-radius:18px;overflow:hidden;box-shadow:0 8px 18px rgba(60,40,90,.1)}
+details.cj>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;font-weight:800;font-size:18px;cursor:pointer;background:#2e2e2e;color:#fff}
+details.cj>summary::-webkit-details-marker{display:none}
+details.cj>summary .cnt{font-size:13px;font-weight:700;background:var(--amar);color:#2e2e2e;border-radius:999px;padding:3px 10px}
+details.cj>summary::after{content:"▾";font-size:16px;transition:transform .2s}
+details.cj[open]>summary::after{transform:rotate(180deg)}
+details.cj>summary .izq{display:flex;align-items:center;gap:10px;flex:1}
+.herrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:16px}
+.herr{background:#fff;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;border:2px solid transparent}
+.herr.hecha{border-color:var(--lila)}
+.herr h3{font-size:17px}
+.herr .sello-c{align-self:flex-start}
+.herr .que{font-size:14px;margin:0;color:#3f3a47}
+.herr .ej{font-size:14px;margin:0;background:#f6f2fb;border-radius:10px;padding:8px 10px}
+.herr .ej b{display:block;font-size:12px;color:var(--morado)}
+.herr .alerta{font-size:13px;font-weight:600;color:#7a4b00;background:#fff3cf;border-radius:10px;padding:6px 10px;margin:0}
+.herr .alerta.fuerte{color:var(--rojo);background:#fbe3e0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto}
+.seg button{border:2px solid var(--lila);background:#fff;border-radius:10px;padding:6px 4px;font-size:12px;font-weight:700;line-height:1.2;min-height:48px}
+.seg button[aria-pressed="true"]{background:var(--morado);border-color:var(--morado);color:#fff}
+.herr .quitar{align-self:flex-end;background:none;border:0;color:var(--rojo);font-size:13px;font-weight:700;padding:4px;min-height:32px}
+.otra{display:flex;gap:8px;padding:0 16px 16px;flex-wrap:wrap}
+.otra input{flex:1 1 200px;border:2px solid var(--lila);border-radius:12px;padding:8px 10px;font-size:16px;min-height:48px;background:#fff}
+.otra button{border:0;background:var(--morado);color:#fff;border-radius:12px;font-weight:700;padding:0 16px;min-height:48px}
+.mikit{background:#fff;border-radius:18px;padding:18px;position:sticky;top:16px;box-shadow:0 8px 18px rgba(60,40,90,.1)}
+.mikit h3{font-size:17px;margin-bottom:4px}
+.mikit>p{font-size:13px;color:var(--suave);margin:0 0 12px}
+.col{border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.col h4{margin:0 0 4px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.col ul{margin:0;padding:0 0 0 18px;font-size:13px}
+.col .vacio{font-size:12px;color:var(--suave);font-style:italic}
+.col.usa{background:#dfe6d3}.col.tiene{background:#fbe9a6}.col.no{background:#e6dcf3}
+.barra{height:8px;border-radius:6px;background:#eee;overflow:hidden;margin-top:6px}
+.barra span{display:block;height:100%;background:var(--morado);transition:width .2s}
+@media(max-width:860px){.juego{grid-template-columns:1fr}.mikit{position:static}}
+</style>
+<section id="p2" class="paso">
+  <div class="stepper" data-n="2"></div>
+  <h2>Revisa y ordena tu kit</h2>
+  <p class="intro">Abre cada cajón. Lee qué es cada herramienta y un ejemplo en un aula multigrado, y marca dónde está en tu escuela hoy. Si usas alguna que no aparece, agrégala en el último cajón.</p>
+  <div class="juego">
+    <div class="cajones" id="cajones"></div>
+    <aside class="mikit" aria-live="polite">
+      <h3>Mi kit hoy</h3>
+      <p id="progTxt"></p>
+      <div class="barra"><span id="progBar"></span></div>
+      <div id="columnas" style="margin-top:14px"></div>
+    </aside>
+  </div>
+  <p class="aviso-falta" id="falta2"></p>
+  <div class="nav"><button class="btn2" data-ir="1">← Volver</button><button class="btn" id="sig2">Siguiente</button></div>
+</section>
+
+<!-- PASO 3: ELIGE -->
+<style>
+.dato{display:flex;align-items:center;gap:18px;background:var(--crema);border-left:8px solid var(--amar);border-radius:14px;padding:16px 20px;margin-bottom:24px;max-width:900px}
+.dato .num{font-size:54px;font-weight:800;color:var(--morado);line-height:1}
+.dato p{margin:0}
+.elige{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:22px}
+.elige label{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--lila);border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:700;font-size:15px;min-height:56px}
+.elige label small{display:block;font-weight:500;font-size:12px;color:var(--suave)}
+.elige input{accent-color:var(--morado);width:18px;height:18px;flex:none}
+.elige label:has(input:checked){border-color:var(--morado);background:var(--crema)}
+.elige h3{grid-column:1/-1;font-size:15px;color:var(--suave);margin-top:6px}
+.preg{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.preg label{font-weight:700;display:block;margin-bottom:6px}
+.preg textarea{width:100%;min-height:120px;border:0;border-radius:6px;background:#fff8c8 repeating-linear-gradient(#fff8c8 0 29px,#eadb8f 29px 30px);font:22px/30px Caveat,cursive;padding:4px 12px;resize:vertical;box-shadow:0 6px 14px rgba(0,0,0,.1)}
+.nada{background:var(--crema);border-radius:16px;padding:20px}
+</style>
+<section id="p3" class="paso">
+  <div class="stepper" data-n="3"></div>
+  <h2>¿Cuál podría cambiar algo en tu aula mañana?</h2>
+  <div class="dato" id="dato"></div>
+  <p class="intro">Elige <b>una</b> de las herramientas que ya tienes. Dijimos "mañana" a propósito: no se trata de lo que te falta, sino de lo que ya está a tu alcance.</p>
+  <div class="elige" id="elige"></div>
+  <div class="preg">
+    <div><label for="hacer">¿Qué harías con ella?</label><textarea id="hacer" placeholder="Mañana podría..."></textarea></div>
+    <div><label for="nivel">¿Con qué nivel o niveles?</label><textarea id="nivel" placeholder="Con los de..."></textarea></div>
+  </div>
+  <p class="aviso-falta" id="falta3"></p>
+  <div class="nav"><button class="btn2" data-ir="2">← Volver</button><button class="btn" id="sig3">Ver mi tarjeta</button></div>
+</section>
+
+<!-- PASO 4: GUARDA -->
+<style>
+.tarjeta{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 14px 30px rgba(60,40,90,.18);max-width:900px}
+.tarjeta .cab{background:var(--morado);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.tarjeta .cab h3{font-size:24px}
+.tarjeta .cab p{margin:4px 0 0;font-size:13px;opacity:.9}
+.tarjeta .cab .cx{background:var(--amar);color:#2e2e2e;font-weight:800;font-size:13px;border-radius:999px;padding:5px 12px}
+.tarjeta .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px 18px}
+.tarjeta .col{margin:0}
+.tarjeta .col ul{font-size:13px}
+.tarjeta .bloque{padding:18px 22px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));background:var(--crema)}
+.tarjeta .bloque b{display:block;font-size:13px;color:var(--suave)}
+.tarjeta .bloque p{margin:2px 0 0;font:22px/1.25 Caveat,cursive}
+.tarjeta .ele{grid-column:1/-1;font-weight:800;font-size:18px;display:flex;align-items:center;gap:10px}
+.tarjeta .ele .estrella{width:30px;height:30px;border-radius:50%;background:var(--amar);display:grid;place-items:center;flex:none}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.acciones small{flex-basis:100%;color:var(--suave);font-size:13px}
+.ok-msg{color:var(--morado);font-weight:700;font-size:14px;min-height:1.4em;margin:8px 0 0}
+.cierre{margin-top:26px;background:var(--crema);border-left:8px solid var(--amar);border-radius:12px;padding:16px 20px;max-width:900px}
+@media(max-width:640px){.tarjeta .cols{grid-template-columns:1fr}}
+</style>
+<section id="p4" class="paso">
+  <div class="stepper" data-n="4"></div>
+  <h2>Tu kit de hoy</h2>
+  <p class="intro">Descarga tu tarjeta y guárdala bien: <b>la vas a necesitar en el desafío 7.4</b>, al cierre de la unidad.</p>
+  <div class="tarjeta" id="tarjeta"></div>
+  <div class="acciones">
+    <button class="btn" id="descargar">Descargar imagen</button>
+    <button class="btn2" id="copiar">Copiar como texto</button>
+    <button class="btn2" data-ir="2">Editar mi kit</button>
+    <small>Tu kit también queda guardado en este navegador.</small>
+  </div>
+  <p class="ok-msg" id="okMsg" role="status"></p>
+  <div class="cierre"><b>Antes de seguir:</b> mira tu columna del medio. Si una herramienta está en tu escuela pero no en tu clase, ¿qué es lo que falta? En la infografía que viene a continuación vas a encontrar un nombre para eso.</div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+{
+const CONEX=[
+ {id:"sin",nom:"Sin señal",d:"No hay internet en la escuela, o casi nunca funciona.",b:1},
+ {id:"ratos",nom:"A ratos",d:"Hay señal en algunos lugares u horarios, pero no siempre alcanza.",b:2},
+ {id:"estable",nom:"Estable",d:"Puedo contar con internet durante la clase.",b:4}
+];
+const SELLO={sin:"Sin internet",ratos:"A ratos",siempre:"Siempre",prop:"Herramienta propia"};
+const SELLO_AYUDA={sin:"Funciona sin internet.",ratos:"Se descarga o instala una vez donde hay señal; después funciona sin conexión.",siempre:"Necesita internet cada vez que se usa."};
+const CAJONES=[
+ {id:"bolsillo",nom:"En el bolsillo",h:[
+  ["Cámara del celular","sin","Fotos y videos cortos para registrar, observar y mostrar.","Los más grandes fotografían plantas del camino y los más chicos las ordenan por tamaño."],
+  ["Grabadora de voz","sin","La app de notas de voz que trae cualquier celular.","Cada nivel graba la lectura de un cuento; escucharse ayuda a mejorar la fluidez."],
+  ["Audios de WhatsApp","ratos","Mensajes de voz que se envían cuando hay señal.","Retroalimentas con un audio de un minuto a cada estudiante o a su familia."],
+  ["IA (ChatGPT o similar)","siempre","Asistentes que redactan, resumen y adaptan textos a partir de una instrucción.","Preparas en minutos la misma lectura en tres niveles de dificultad."]]},
+ {id:"sala",nom:"En la sala",h:[
+  ["Proyector o TV","sin","Para mostrar a todo el grupo lo que está en un computador o pendrive.","Proyectas una imagen y cada nivel trabaja una pregunta distinta sobre ella."],
+  ["Computador sin conexión","sin","Un computador de la escuela, aunque no tenga internet.","Una estación donde los estudiantes pasan en limpio su borrador."],
+  ["Pendrive con recursos descargados","ratos","Videos, lecturas y guías que se bajan donde hay señal.","Bajas videos y lecturas en el pueblo y los usas toda la semana en la escuela."],
+  ["Impresora","sin","Para llevar al papel lo que preparas en digital.","Imprimes la misma ficha en tres versiones, una por nivel."]]},
+ {id:"offline",nom:"Plataformas sin conexión",h:[
+  ["Kolibri","ratos","Plataforma gratuita con ejercicios y videos (incluye Khan Academy) que funciona en una red local, sin internet.","Cada estudiante avanza en ejercicios de su nivel desde un equipo de la escuela."],
+  ["RACHEL","ratos","Un servidor pequeño con Wikipedia, libros y videos educativos guardados para usar sin conexión.","Tus estudiantes investigan en Wikipedia aunque la escuela no tenga internet."],
+  ["Lumi","ratos","Programa gratuito para computador que crea actividades interactivas (H5P) sin internet: imágenes con puntos, arrastrar y soltar, completar espacios, memorice.","Con una foto del entorno armas una imagen interactiva con un punto por nivel y la compartes por pendrive."]]},
+ {id:"online",nom:"Plataformas con conexión",h:[
+  ["Aprendo en Casa y recursos del Mineduc","siempre","Guías, textos y recursos del Ministerio organizados por asignatura y nivel.","Buscas una guía por OA y la adaptas a tus niveles."],
+  ["Canva o Genially","siempre","Herramientas en línea para hacer infografías, presentaciones y materiales visuales.","Haces una infografía que después imprimes o proyectas."],
+  ["Google Classroom","siempre","Aula virtual para dejar tareas, materiales y comentarios.","Dejas tareas diferenciadas por nivel para quienes tienen conexión en casa."]]}
+];
+const COLS=[["usa","La tengo y la uso"],["tiene","La tengo, pero no la uso"],["no","No la tengo"]];
+const CLAVE="kit-herramientas-7-1";
+const STAR='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7h7l-5.6 4.3 2.1 7.2L12 16.3 5.5 20.5l2.1-7.2L2 9h7z" fill="#2e2e2e"/></svg>';
+
+const HERR=[];CAJONES.forEach(c=>c.h.forEach((h,i)=>HERR.push({id:c.id+i,caj:c.id,nom:h[0],sello:h[1],que:h[2],ej:h[3]})));
+
+let S={conex:null,orden:{},propias:[],elegida:null,hacer:"",nivel:"",n:0};
+try{const g=JSON.parse(localStorage.getItem(CLAVE));if(g&&typeof g==="object")S=Object.assign(S,g)}catch(e){}
+const H=window.claude&&window.claude.hot;try{if(H&&H.data&&H.data.orden)S=Object.assign(S,H.data)}catch(e){}
+try{H&&H.snapshot&&H.snapshot(()=>S)}catch(e){}
+const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todas=()=>HERR.concat(S.propias.map(p=>({id:p.id,caj:"mias",nom:p.nom,sello:"prop",propia:true})));
+const buscar=id=>todas().find(h=>h.id===id);
+const conexNom=()=>(CONEX.find(c=>c.id===S.conex)||{}).nom||"";
+
+/* Paso 1 */
+$('conex').innerHTML=CONEX.map(c=>`<label><input type="radio" name="conex" value="${c.id}" ${S.conex===c.id?'checked':''}><span class="barras" aria-hidden="true">${[1,2,3,4].map(i=>`<span class="${i<=c.b?'l':''}" style="height:${i*7+2}px"></span>`).join('')}</span><b>${c.nom}</b><small>${c.d}</small></label>`).join('');
+$('conex').addEventListener('change',e=>{S.conex=e.target.value;guardar();$('falta1').textContent=''});
+
+/* Paso 2 */
+function alerta(h){
+  if(h.sello==="siempre"&&S.conex==="sin")return '<p class="alerta fuerte">Con tu conexión, esta se complica: necesita internet cada vez que se usa.</p>';
+  if(h.sello==="siempre"&&S.conex==="ratos")return '<p class="alerta">Con tu conexión, funcionaría solo en los momentos en que hay señal.</p>';
+  if(h.sello==="ratos"&&S.conex==="sin")return '<p class="alerta">Necesitas pasar por un lugar con señal para bajarla, instalarla o enviar; el resto del tiempo funciona sin internet.</p>';
+  return '';
+}
+function herrHTML(h){
+  const v=S.orden[h.id];
+  return `<article class="herr${v?' hecha':''}" data-id="${h.id}">
+   <h3>${esc(h.nom)}</h3>
+   <span class="sello-c ${h.sello}" ${SELLO_AYUDA[h.sello]?`title="${SELLO_AYUDA[h.sello]}"`:''}><i></i>${SELLO[h.sello]}</span>
+   ${h.que?`<p class="que">${h.que}</p>`:''}
+   ${h.ej?`<p class="ej"><b>En un aula multigrado</b>${h.ej}</p>`:''}
+   ${alerta(h)}
+   <div class="seg" role="group" aria-label="¿Dónde está ${esc(h.nom)} en tu escuela?">${COLS.map(([k,t])=>`<button type="button" data-ord="${k}" aria-pressed="${v===k}">${t}</button>`).join('')}</div>
+   ${h.propia?`<button class="quitar" data-quitar="${h.id}">Quitar</button>`:''}
+  </article>`;
+}
+function pintarCajones(){
+  const abiertos=[...document.querySelectorAll('details.cj[open]')].map(d=>d.dataset.c);
+  const primera=!document.querySelector('details.cj');
+  const grupos=CAJONES.map(c=>({id:c.id,nom:c.nom,h:HERR.filter(h=>h.caj===c.id)})).concat([{id:"mias",nom:"Mis herramientas",h:todas().filter(h=>h.propia)}]);
+  $('cajones').innerHTML=grupos.map((g,i)=>{
+    const hechas=g.h.filter(h=>S.orden[h.id]).length;
+    const open=primera?i===0:abiertos.includes(g.id);
+    return `<details class="cj" data-c="${g.id}" ${open?'open':''}><summary><span class="izq">${g.nom}</span><span class="cnt">${g.id==='mias'?g.h.length+(g.h.length===1?' agregada':' agregadas'):hechas+' de '+g.h.length}</span></summary>
+    ${g.h.length?`<div class="herrs">${g.h.map(herrHTML).join('')}</div>`:(g.id==='mias'?'<p style="padding:16px 16px 0;margin:0;font-size:14px;color:var(--suave)">¿Usas otra herramienta? Por ejemplo, la radio local o la Biblioteca Digital Escolar.</p>':'')}
+    ${g.id==='mias'?'<form class="otra" id="formOtra"><input id="otraTxt" maxlength="40" placeholder="Nombre de la herramienta..." aria-label="Agregar otra herramienta"><button type="submit">Agregar</button></form>':''}
+    </details>`}).join('');
+  pintarMiKit();
+}
+function pintarMiKit(){
+  const t=todas(),hechas=t.filter(h=>S.orden[h.id]).length;
+  $('progTxt').textContent=hechas===t.length?'¡Ordenaste todas!':`Llevas ${hechas} de ${t.length} herramientas.`;
+  $('progBar').style.width=(t.length?hechas/t.length*100:0)+'%';
+  $('columnas').innerHTML=colsHTML();
+}
+function colsHTML(){
+  const t=todas();
+  return COLS.map(([k,n])=>{const l=t.filter(h=>S.orden[h.id]===k);return `<div class="col ${k}"><h4><span>${n}</span><span>${l.length}</span></h4>${l.length?`<ul>${l.map(h=>`<li>${esc(h.nom)}</li>`).join('')}</ul>`:'<span class="vacio">Nada por aquí</span>'}</div>`}).join('');
+}
+$('cajones').addEventListener('click',e=>{
+  const b=e.target.closest('[data-ord]');
+  if(b){const id=b.closest('.herr').dataset.id;S.orden[id]=b.dataset.ord;if(S.elegida===id&&b.dataset.ord==='no')S.elegida=null;guardar();
+    const art=b.closest('.herr');art.classList.add('hecha');art.querySelectorAll('[data-ord]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const d=art.closest('details');const g=d.dataset.c;const lista=g==='mias'?todas().filter(h=>h.propia):HERR.filter(h=>h.caj===g);
+    if(g!=='mias')d.querySelector('.cnt').textContent=lista.filter(h=>S.orden[h.id]).length+' de '+lista.length;
+    pintarMiKit();$('falta2').textContent='';return}
+  const q=e.target.closest('[data-quitar]');
+  if(q){const id=q.dataset.quitar;S.propias=S.propias.filter(p=>p.id!==id);delete S.orden[id];if(S.elegida===id)S.elegida=null;guardar();pintarCajones()}
+});
+$('cajones').addEventListener('submit',e=>{
+  if(e.target.id!=='formOtra')return;e.preventDefault();
+  const t=$('otraTxt').value.trim();if(!t)return;
+  S.propias.push({id:"p"+Date.now(),nom:t});guardar();pintarCajones();
+  const inp=$('otraTxt');if(inp)inp.focus();
+});
+
+/* Paso 3 */
+function pintarElige(){
+  const t=todas(),medio=t.filter(h=>S.orden[h.id]==='tiene').length;
+  $('dato').innerHTML=`<span class="num">${medio}</span><p>Quedaron <b>${medio} ${medio===1?'herramienta':'herramientas'}</b> en «La tengo, pero no la uso». Guarda ese número: vuelve en la infografía que viene.</p>`;
+  const grupos=[["usa","Las que ya uso"],["tiene","Las que tengo, pero no uso"]];
+  const html=grupos.map(([k,n])=>{const l=t.filter(h=>S.orden[h.id]===k);return l.length?`<h3>${n}</h3>`+l.map(h=>`<label><input type="radio" name="elegida" value="${h.id}" ${S.elegida===h.id?'checked':''}><span>${esc(h.nom)}<small>${SELLO[h.sello]}</small></span></label>`).join(''):''}).join('');
+  $('elige').innerHTML=html||'<div class="nada">No marcaste ninguna herramienta como propia. Vuelve al paso anterior: seguro hay algo en tu bolsillo o en tu sala.</div>';
+  $('hacer').value=S.hacer||'';$('nivel').value=S.nivel||'';
+}
+$('elige').addEventListener('change',e=>{S.elegida=e.target.value;guardar();$('falta3').textContent=''});
+$('hacer').addEventListener('input',e=>{S.hacer=e.target.value;guardar()});
+$('nivel').addEventListener('input',e=>{S.nivel=e.target.value;guardar()});
+
+/* Paso 4 */
+function pintarTarjeta(){
+  const h=buscar(S.elegida);
+  $('tarjeta').innerHTML=`<div class="cab"><div><h3>El kit de herramientas de mi escuela</h3><p>Unidad 7 · 7.1 · Guárdala para el desafío 7.4</p></div><span class="cx">Conexión: ${esc(conexNom())}</span></div>
+  <div class="cols">${colsHTML()}</div>
+  <div class="bloque"><div class="ele"><span class="estrella">${STAR}</span>Para mañana: ${h?esc(h.nom):''}</div>
+  <div><b>¿Qué harías con ella?</b><p>${esc(S.hacer)}</p></div><div><b>¿Con qué nivel o niveles?</b><p>${esc(S.nivel)}</p></div></div>`;
+}
+function texto(){
+  const t=todas(),h=buscar(S.elegida);
+  return ["El kit de herramientas de mi escuela (Unidad 7 · 7.1)",`Conexión: ${conexNom()}`,""]
+   .concat(COLS.map(([k,n])=>{const l=t.filter(x=>S.orden[x.id]===k);return `${n} (${l.length}): ${l.length?l.map(x=>x.nom).join(', '):'—'}`}))
+   .concat(["",`Para mañana: ${h?h.nom:''}`,`¿Qué harías con ella? ${S.hacer}`,`¿Con qué nivel o niveles? ${S.nivel}`]).join('\n');
+}
+
+/* Navegación */
+function ir(n){
+  S.n=n;guardar();
+  document.querySelectorAll('.paso').forEach(p=>p.classList.toggle('on',p.id==='p'+n));
+  document.querySelectorAll('.stepper').forEach(s=>{const a=+s.dataset.n;s.innerHTML=["Conexión","Ordena","Elige","Guarda"].map((t,i)=>`<span class="${i+1===a?'on':i+1<a?'ok':''}">${i+1}. ${t}</span>`).join('')});
+  if(n===2)pintarCajones();if(n===3)pintarElige();if(n===4)pintarTarjeta();
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b)ir(+b.dataset.ir)});
+$('empezar').addEventListener('click',()=>ir(1));
+$('sig1').addEventListener('click',()=>{if(!S.conex){$('falta1').textContent='Elige una opción para seguir.';return}ir(2)});
+$('sig2').addEventListener('click',()=>{const r=todas().filter(h=>!S.orden[h.id]).length;if(r){$('falta2').textContent=`Te ${r===1?'falta ordenar 1 herramienta':'faltan ordenar '+r+' herramientas'}. Revisa los cajones que muestran menos del total.`;return}ir(3)});
+$('sig3').addEventListener('click',()=>{if(!S.elegida||!buscar(S.elegida)||S.orden[S.elegida]==='no'){$('falta3').textContent='Elige una herramienta que ya tengas.';return}if(!S.hacer.trim()||!S.nivel.trim()){$('falta3').textContent='Responde las dos preguntas antes de seguir.';return}ir(4)});
+
+$('copiar').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(texto());$('okMsg').textContent='Texto copiado.'}catch(e){$('okMsg').textContent='No se pudo copiar automáticamente en este navegador.'}});
+$('descargar').addEventListener('click',async()=>{
+  $('okMsg').textContent='Preparando imagen...';
+  try{
+    if(!window.html2canvas)throw 0;
+    const c=await html2canvas($('tarjeta'),{scale:2,backgroundColor:'#ffffff'});
+    const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='mi-kit-de-herramientas.png';document.body.appendChild(a);a.click();a.remove();
+    $('okMsg').textContent='Imagen lista. Si no se descargó, toma una captura de pantalla de tu tarjeta.';
+  }catch(e){$('okMsg').textContent='No se pudo descargar aquí. Toma una captura de pantalla de tu tarjeta o copia el texto.'}
+});
+
+ir(S.n>0&&S.n<=4?S.n:0);
+}
+</script>
+</body>
+</html>
